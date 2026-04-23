@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VAULT | Low-Res Preservation Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        .retro-font { font-family: 'VT323', monospace; }
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 0, 0.1);
+            position: absolute;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .pixel-border {
+            border: 4px solid #3f3f46;
+            box-shadow: 4px 4px 0px #000;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-300 retro-font text-xl relative overflow-x-hidden">
+    <div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav class="border-b-2 border-zinc-800 bg-zinc-900 sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="text-lime-500 text-3xl font-bold tracking-tighter">
+                <span class="animate-pulse">_</span>BIT_ROT_PROJECT
+            </div>
+            <div class="flex gap-8">
+                <a href="index.html" class="hover:text-lime-400 hover:underline transition-colors uppercase">Home</a>
+                <a href="gallery.html" class="text-lime-400 underline uppercase">Gallery</a>
+                <a href="archive.html" class="hover:text-lime-400 hover:underline transition-colors uppercase">Archive</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-12 bg-zinc-900 border-b border-zinc-800">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl text-white mb-4 uppercase tracking-widest">Excavation_Log: 01</h1>
+            <p class="text-zinc-500 max-w-2xl text-2xl uppercase">Displaying restored fragments from the 2000-2005 era. Artifacts recovered from dead hard drives and cache servers.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Item 1 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8108097/pexels-photo-8108097.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: CR01_VCR_STILL.bmp</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 320x240 | Color Depth: 16-bit</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 92%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8107902/pexels-photo-8107902.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: TECH_VOID_04.jpg</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 640x480 | Color Depth: 24-bit</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 88%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/5474030/pexels-photo-5474030.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: ANALOG_ERR_01.gif</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 400x300 | Frame Delay: 10ms</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 95%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8107998/pexels-photo-8107998.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-lime-600 text-black px-2 text-sm uppercase font-bold">STABLE_OS</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: INTERFACE_FINAL.png</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 800x600 | Metadata: LOST</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 100%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8107912/pexels-photo-8107912.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: DATA_NODE_X.png</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 720p | Fragmented: Yes</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 76%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8107979/pexels-photo-8107979.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: MEMORY_DUMP_09.tiff</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: Unknown | Source: P2P Network</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 81%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8108093/pexels-photo-8108093.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: HARDWARE_GHOST.avi</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 320x240 | Compression: DivX</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 99%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="bg-zinc-900 pixel-border p-4 group cursor-crosshair">
+                <div class="overflow-hidden mb-4 relative aspect-video bg-black">
+                    <img src="https://images.pexels.com/photos/8108589/pexels-photo-8108589.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restored Media" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white px-2 text-sm uppercase">RECOVERED</div>
+                </div>
+                <h3 class="text-lime-400 text-2xl mb-2 uppercase">File: SYSTEM_HALT_00.raw</h3>
+                <p class="text-zinc-500 text-sm mb-4 italic">Resolution: 1024x768 | Error: Corruption</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-zinc-400">Restoration: 64%</span>
+                    <button class="bg-zinc-800 hover:bg-lime-600 hover:text-black px-4 py-1 transition-all">VIEW_SRC</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-20 border-t-2 border-zinc-800 bg-zinc-900 py-8">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-zinc-500 text-sm uppercase">
+                &copy; 2024 Digital Excavation Services. All rights corrupted.
+            </div>
+            <div class="flex gap-4">
+                <div class="w-4 h-4 bg-red-600"></div>
+                <div class="w-4 h-4 bg-yellow-600"></div>
+                <div class="w-4 h-4 bg-green-600"></div>
+                <div class="w-4 h-4 bg-blue-600"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
