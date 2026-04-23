@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Archive | VAPOR-CACHE Preservation Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+        body { font-family: 'Courier Prime', monospace; background-color: #0a0a0a; color: #00ff41; }
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .pixelated { image-rendering: pixelated; }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 65, 0.1);
+            position: absolute;
+            animation: scan 8s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+    <div class="scanline"></div>
+
+    <header class="border-b border-green-900 bg-black p-4">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter uppercase mb-4 md:mb-0">
+                [VAPOR-CACHE] <span class="text-xs align-top">v2.0.4</span>
+            </h1>
+            <nav>
+                <ul class="flex space-x-8">
+                    <li><a href="index.html" class="hover:bg-green-900 hover:text-black px-2 py-1 transition-all">_HOME</a></li>
+                    <li><a href="gallery.html" class="hover:bg-green-900 hover:text-black px-2 py-1 transition-all">_GALLERY</a></li>
+                    <li><a href="archive.html" class="bg-green-500 text-black px-2 py-1 transition-all underline">_ARCHIVE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-12 px-4">
+        <section class="mb-12">
+            <h2 class="text-4xl font-bold mb-4 border-l-4 border-green-500 pl-4 uppercase">Excavation Logs</h2>
+            <p class="max-w-2xl text-green-400 mb-8 opacity-80">
+                Current Status: INDEXING... Our deep-web crawlers have recovered the following artifacts from abandoned servers (circa 2001-2006). All files undergo bit-depth restoration and frame-rate stabilization.
+            </p>
+        </section>
+
+        <div class="overflow-x-auto border border-green-900 mb-16">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-green-900 text-black uppercase text-sm">
+                    <tr>
+                        <th class="p-3 border-b border-green-800">Preview</th>
+                        <th class="p-3 border-b border-green-800">Filename</th>
+                        <th class="p-3 border-b border-green-800">Origin</th>
+                        <th class="p-3 border-b border-green-800">Year</th>
+                        <th class="p-3 border-b border-green-800">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/8108097/pexels-photo-8108097.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">dancing_baby_remaster.avi</td>
+                        <td class="p-3">Geocities Node 4</td>
+                        <td class="p-3">2001</td>
+                        <td class="p-3 text-yellow-500">[CORRUPT]</td>
+                    </tr>
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/8107902/pexels-photo-8107902.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">desktop_glitch_04.gif</td>
+                        <td class="p-3">LiveJournal</td>
+                        <td class="p-3">2004</td>
+                        <td class="p-3 text-blue-500">[RECOVERED]</td>
+                    </tr>
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/5474030/pexels-photo-5474030.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">analog_signal_loss.wmv</td>
+                        <td class="p-3">Unknown BBS</td>
+                        <td class="p-3">2002</td>
+                        <td class="p-3 text-green-500">[DECODED]</td>
+                    </tr>
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/8107998/pexels-photo-8107998.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">y2k_paranoia_archive.zip</td>
+                        <td class="p-3">Archived FTP</td>
+                        <td class="p-3">2000</td>
+                        <td class="p-3 text-red-500">[ENCRYPTED]</td>
+                    </tr>
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/8107912/pexels-photo-8107912.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">pixel_sunset_loop.mov</td>
+                        <td class="p-3">Myspace Assets</td>
+                        <td class="p-3">2005</td>
+                        <td class="p-3 text-green-500">[DECODED]</td>
+                    </tr>
+                    <tr class="border-b border-green-900 hover:bg-green-950 transition-colors">
+                        <td class="p-3"><img src="https://images.pexels.com/photos/8107979/pexels-photo-8107979.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" class="w-16 h-10 object-cover pixelated border border-green-500"></td>
+                        <td class="p-3">dialup_symphony.mp3</td>
+                        <td class="p-3">Napster Cache</td>
+                        <td class="p-3">2001</td>
+                        <td class="p-3 text-blue-500">[RECOVERED]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="border border-green-500 p-6 bg-green-900/10">
+                <h3 class="text-xl font-bold mb-4 uppercase">_Restoration Technique</h3>
+                <p class="text-sm leading-relaxed mb-4">
+                    Our proprietary "Lo-Fi High-Fidelity" pipeline takes 240p MPEG-1 artifacts and enhances the compression noise rather than smoothing it. We believe the blockiness is the soul of the digital era.
+                </p>
+                <div class="relative w-full h-48 overflow-hidden border border-green-900">
+                    <img src="https://images.pexels.com/photos/8108093/pexels-photo-8108093.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Hardware" class="w-full h-full object-cover grayscale opacity-50">
+                    <div class="absolute inset-0 flex items-center justify-center font-bold text-xs">LOG_UNIT_01_READY</div>
+                </div>
+            </div>
+            <div class="border border-green-500 p-6 bg-green-900/10">
+                <h3 class="text-xl font-bold mb-4 uppercase">_Contribute Data</h3>
+                <p class="text-sm leading-relaxed mb-4">
+                    Found an old HDD in your attic? A Zip drive containing early 2000s memes? Join our excavation team.
+                </p>
+                <button class="w-full border border-green-500 py-3 uppercase font-bold hover:bg-green-500 hover:text-black transition-all">
+                    Initialize Upload Protocol
+                </button>
+                <div class="mt-6 flex justify-center">
+                    <img src="https://images.pexels.com/photos/8108589/pexels-photo-8108589.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Archive" class="w-24 h-24 object-cover rounded-full border-2 border-green-500 animate-pulse">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-green-900 p-8 text-center bg-black">
+        <p class="text-xs uppercase tracking-widest opacity-50 mb-2">Digital Preservation Society &copy; 2024</p>
+        <p class="text-[10px] text-green-700">All low-res artifacts are property of their respective ghost-owners from 2003.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
