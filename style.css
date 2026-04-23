@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&display=swap');
+
+:root {
+  --crt-green: #00ff41;
+  --crt-green-dim: rgba(0, 255, 65, 0.2);
+  --archive-bg: #0a0a0c;
+  --low-res-white: #d1d1d1;
+  --vhs-blue: #0000ff;
+  --vhs-magenta: #ff00ff;
+  --glitch-gap: 2px;
+}
+
+@layer base {
+  body {
+    background-color: var(--archive-bg);
+    color: var(--low-res-white);
+    font-family: 'Fira Code', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  ::selection {
+    background: var(--crt-green);
+    color: black;
+  }
+}
+
+/* CRT Screen Effect Overlay */
+.crt-overlay::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 9999;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.crt-overlay::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.27861; }
+  5% { opacity: 0.34769; }
+  10% { opacity: 0.23604; }
+  15% { opacity: 0.90626; }
+  20% { opacity: 0.18128; }
+  25% { opacity: 0.83891; }
+  30% { opacity: 0.65583; }
+  35% { opacity: 0.67807; }
+  40% { opacity: 0.26559; }
+  45% { opacity: 0.84693; }
+  50% { opacity: 0.96019; }
+  55% { opacity: 0.08594; }
+  60% { opacity: 0.20313; }
+  65% { opacity: 0.71988; }
+  70% { opacity: 0.53455; }
+  75% { opacity: 0.37288; }
+  80% { opacity: 0.71428; }
+  85% { opacity: 0.70419; }
+  90% { opacity: 0.7003; }
+  95% { opacity: 0.36108; }
+  100% { opacity: 0.24387; }
+}
+
+/* Digital Archeology UI Elements */
+.dither-bg {
+  background-image: radial-gradient(var(--crt-green-dim) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.pixel-border {
+  border: 4px solid var(--low-res-white);
+  box-shadow: 4px 4px 0px 0px var(--crt-green-dim);
+  image-rendering: pixelated;
+}
+
+.low-res-image {
+  image-rendering: pixelated;
+  filter: contrast(1.2) brightness(0.9) sepia(0.2);
+}
+
+.glow-text {
+  text-shadow: 0 0 8px var(--crt-green);
+}
+
+/* Scrollbar Reconstruction */
+::-webkit-scrollbar {
+  width: 12px;
+  background: #222;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--low-res-white);
+  border: 2px solid #222;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crt-green);
+}
+
+/* Glitch Animation for Restored Elements */
+.restoration-glitch:hover {
+  animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes glitch-anim {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Navigation & Status Bars */
+.status-bar {
+  background: #c0c0c0;
+  color: #000;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+}
+
+.archive-card {
+  transition: transform 0.1s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.archive-card:hover {
+  border-color: var(--crt-green);
+  transform: scale(1.02);
+}
+
+/* Archive Metadata Typography */
+.meta-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--crt-green);
+  border: 1px solid var(--crt-green);
+  padding: 1px 4px;
+  margin-right: 5px;
+}
+
+.scanline-scroll {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--crt-green-dim) 50%,
+    transparent 100%
+  );
+  position: absolute;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% { top: -100px; }
+  100% { top: 100%; }
+}
+
+.loading-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Utility for vintage window feeling */
+.win-95-shadow {
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #0a0a0a, inset 2px 2px #fff, inset -2px -2px #808080;
+}
+
+.pixel-text {
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+}
