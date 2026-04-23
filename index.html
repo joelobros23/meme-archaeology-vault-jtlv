@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LOW-RES PROJECT | Digital Archaeology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        .pixel-font { font-family: 'VT323', monospace; }
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-green-500 font-mono selection:bg-green-900 selection:text-white">
+    <div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+
+    <nav class="border-b border-green-900 bg-black sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter pixel-font mb-4 md:mb-0">
+                <a href="index.html" class="hover:text-green-400 transition-colors">LOW-RES_PRESERVATION_v1.0</a>
+            </div>
+            <ul class="flex space-x-8 text-sm uppercase tracking-widest">
+                <li><a href="index.html" class="border-b-2 border-green-500 pb-1">Home</a></li>
+                <li><a href="gallery.html" class="hover:text-white transition-colors">Gallery</a></li>
+                <li><a href="archive.html" class="hover:text-white transition-colors">Archive</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="relative py-20 border-b border-green-900 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-6xl md:text-8xl font-bold pixel-font leading-none mb-6">EXCAVATING THE 144p ERA.</h1>
+                    <p class="text-lg text-green-700 mb-8 max-w-md">Dedicated to the restoration and preservation of viral media from 2000-2008. We find the artifacts. We upscale the memories. We prevent the bit-rot.</p>
+                    <div class="flex gap-4">
+                        <a href="gallery.html" class="bg-green-600 text-black px-6 py-3 font-bold hover:bg-green-400 transition-colors uppercase text-sm">Enter Gallery</a>
+                        <a href="archive.html" class="border border-green-600 px-6 py-3 font-bold hover:bg-green-900 transition-colors uppercase text-sm">Access Archive</a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-green-500 opacity-20 blur-xl group-hover:opacity-40 transition-opacity"></div>
+                    <img src="https://images.pexels.com/photos/8108097/pexels-photo-8108097.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="CRT Monitor" class="relative z-10 grayscale contrast-125 border-4 border-green-900 rounded-sm shadow-2xl">
+                    <div class="absolute bottom-4 left-4 z-20 bg-black text-[10px] p-1 border border-green-500 uppercase">Artifact #8108097 // Signal Detected</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-16">
+        <section class="mb-20">
+            <div class="flex justify-between items-end mb-12 border-l-4 border-green-600 pl-6">
+                <div>
+                    <h2 class="text-3xl pixel-font uppercase italic">Current Restorations</h2>
+                    <p class="text-green-700">Recent extractions from physical legacy hardware.</p>
+                </div>
+                <a href="gallery.html" class="text-sm underline hover:text-white transition-colors">VIEW ALL_</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="border border-green-900 p-4 hover:bg-green-950 transition-all cursor-crosshair group">
+                    <div class="aspect-video mb-4 overflow-hidden bg-zinc-900 border border-green-800">
+                        <img src="https://images.pexels.com/photos/8107979/pexels-photo-8107979.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Floppy Disks" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-bold uppercase mb-2">Magnetic Storage Alpha</h3>
+                    <p class="text-xs text-green-800 leading-relaxed">Recovered from a 2002 storage unit in suburban Ohio. Contains 1.44MB of lost internet history.</p>
+                </div>
+
+                <div class="border border-green-900 p-4 hover:bg-green-950 transition-all cursor-crosshair group">
+                    <div class="aspect-video mb-4 overflow-hidden bg-zinc-900 border border-green-800">
+                        <img src="https://images.pexels.com/photos/8107912/pexels-photo-8107912.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Joystick" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-bold uppercase mb-2">Input/Output Interface</h3>
+                    <p class="text-xs text-green-800 leading-relaxed">Analyzing the tactile feedback loops of early 2000s desktop gaming peripherals.</p>
+                </div>
+
+                <div class="border border-green-900 p-4 hover:bg-green-950 transition-all cursor-crosshair group">
+                    <div class="aspect-video mb-4 overflow-hidden bg-zinc-900 border border-green-800">
+                        <img src="https://images.pexels.com/photos/5474030/pexels-photo-5474030.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Circuit" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-bold uppercase mb-2">Silicon Archaeology</h3>
+                    <p class="text-xs text-green-800 leading-relaxed">Direct chip-read from a prototype web-server recovered from a defunct ISP.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-green-950/20 border-2 border-dashed border-green-900 p-8 md:p-16 text-center">
+            <h2 class="text-4xl pixel-font mb-4">LOST YOUR DATA?</h2>
+            <p class="max-w-2xl mx-auto mb-8 text-green-600">Our lab specializes in the forensic extraction of data from damaged hard drives, scratched CD-ROMs, and degraded magnetic tapes from the Y2K era.</p>
+            <button class="bg-green-500 text-black px-8 py-3 font-bold hover:bg-white transition-colors">SUBMIT AN ARTIFACT</button>
+        </section>
+    </main>
+
+    <footer class="border-t border-green-900 py-12 mt-20 bg-black">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center opacity-60 hover:opacity-100 transition-opacity">
+            <div class="text-[10px] tracking-[0.2em] mb-4 md:mb-0">
+                SYSTEM STATUS: ONLINE<br>
+                ESTABLISHED: 2024.05.21<br>
+                ENCRYPTION: ENABLED
+            </div>
+            <div class="text-[10px] text-center mb-4 md:mb-0">
+                &copy; THE LOW-RES PROJECT. ALL RIGHTS OBSOLETE.<br>
+                "PRESERVING THE NOISE IN THE SIGNAL"
+            </div>
+            <div class="flex space-x-6 text-xs uppercase">
+                <a href="#" class="hover:text-white">Github</a>
+                <a href="#" class="hover:text-white">Terminal</a>
+                <a href="#" class="hover:text-white">Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
